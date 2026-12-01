@@ -1,0 +1,19 @@
+{
+  "mode": "ctx",
+  "tag": "ctx_v4_qwen_lora",
+  "adapter_used": true,
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "n_val": 40,
+  "n_sem_contexto_ignorados": 1,
+  "f1_tokens": 0.7636,
+  "rouge_l": 0.7387,
+  "source_cited_rate": 0.875,
+  "grounded_rate": 0.45,
+  "f1_por_tipo": {
+    "cf": 1.0,
+    "cond": 0.6947,
+    "faq": 0.4811,
+    "rt": 0.2368,
+    "sec": 0.9775
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "bm25": {
+    "hit@1": 0.286,
+    "hit@3": 0.714,
+    "recusa_fora_do_escopo": "4/5",
+    "n_queries": 14,
+    "falhas_hit3": [
+      "No infarto, quais exames preciso repetir depois?",
+      "Quais exames pedir para quem tem tosse, febre e infiltrado?",
+      "Quem pode decidir dissolver o coágulo no derrame?",
+      "O que fazer primeiro com quem chega com fraqueza de um lado do corpo e fala enrolada?"
+    ]
+  },
+  "vector": {
+    "hit@1": 0.5,
+    "hit@3": 0.643,
+    "recusa_fora_do_escopo": "5/5",
+    "n_queries": 14,
+    "falhas_hit3": [
+      "Quando devo chamar a hemodinâmica?",
+      "No infarto, quais exames preciso repetir depois?",
+      "Como saber se o paciente tem infecção grave com disfunção de órgãos?",
+      "Quem pode decidir dissolver o coágulo no derrame?",
+      "O que fazer primeiro com quem chega com fraqueza de um lado do corpo e fala enrolada?"
+    ]
+  },
+  "hybrid": {
+    "hit@1": 0.5,
+    "hit@3": 0.786,
+    "recusa_fora_do_escopo": "4/5",
+    "n_queries": 14,
+    "falhas_hit3": [
+      "Como saber se o paciente tem infecção grave com disfunção de órgãos?",
+      "Quem pode decidir dissolver o coágulo no derrame?",
+      "O que fazer primeiro com quem chega com fraqueza de um lado do corpo e fala enrolada?"
+    ]
+  }
+}

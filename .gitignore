@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+models/
+data/hospital.db
+logs/*.jsonl
+.pytest_cache/
+.DS_Store
+*.zip
+data/chroma/
+.env
+logs/*.log
+_mongodb_logs*.txt

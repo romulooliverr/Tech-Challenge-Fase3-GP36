@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "laudo",
+    "titulo": "Modelo de laudo de radiografia de tórax",
+    "corpo": "LAUDO DE RADIOGRAFIA DE TÓRAX\nPaciente: [PACIENTE]\nIndicação clínica: [INDICAÇÃO]\nTécnica: incidências PA e perfil.\nAchados: [ACHADOS]\nImpressão diagnóstica: [IMPRESSÃO]\nAssinatura e CRM do médico radiologista: [CRM]"
+  },
+  {
+    "tipo": "laudo",
+    "titulo": "Modelo de laudo de eletrocardiograma",
+    "corpo": "LAUDO DE ECG\nPaciente: [PACIENTE]\nRitmo: [RITMO]\nFrequência cardíaca: [FC] bpm\nEixo: [EIXO]\nIntervalos PR/QRS/QT: [INTERVALOS]\nAlterações de ST-T: [ST-T]\nConclusão: [CONCLUSÃO]\nAssinatura e CRM: [CRM]"
+  },
+  {
+    "tipo": "receita",
+    "titulo": "Modelo de receita interna (rascunho para validação médica)",
+    "corpo": "RECEITUÁRIO — RASCUNHO (NÃO VÁLIDO SEM ASSINATURA)\nPaciente: [PACIENTE]\nMedicamento: [MEDICAMENTO]\nPosologia: [POSOLOGIA]\nDuração: [DURAÇÃO]\nAlergias conferidas: [SIM/NÃO]\nAssinatura e CRM do médico prescritor: [CRM]"
+  },
+  {
+    "tipo": "procedimento",
+    "titulo": "Modelo de registro de procedimento: acesso venoso central",
+    "corpo": "REGISTRO DE PROCEDIMENTO — ACESSO VENOSO CENTRAL\nPaciente: [PACIENTE]\nIndicação: [INDICAÇÃO]\nSítio: [SÍTIO]\nTécnica asséptica e barreira máxima: [SIM/NÃO]\nConfirmação de posicionamento por imagem: [SIM/NÃO]\nIntercorrências: [INTERCORRÊNCIAS]\nProfissional responsável e CRM: [CRM]"
+  }
+]

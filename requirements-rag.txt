@@ -1,0 +1,4 @@
+-r requirements.txt
+sentence-transformers>=3
+chromadb>=0.5
+langchain-chroma>=0.2

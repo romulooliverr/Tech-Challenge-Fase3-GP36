@@ -1,0 +1,21 @@
+{
+  "mode": "ctx",
+  "tag": "ctx_v4_ollama_base",
+  "adapter_used": false,
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "n_val": 40,
+  "n_sem_contexto_ignorados": 1,
+  "f1_tokens": 0.3869,
+  "rouge_l": 0.287,
+  "source_cited_rate": 0.025,
+  "grounded_rate": 0.475,
+  "grounded_rate_sem_ignorar_avisos": 0.475,
+  "backend": "ollama",
+  "f1_por_tipo": {
+    "cf": 0.4868,
+    "cond": 0.4587,
+    "faq": 0.2941,
+    "rt": 0.2441,
+    "sec": 0.3818
+  }
+}
