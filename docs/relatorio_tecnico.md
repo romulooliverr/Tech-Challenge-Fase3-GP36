@@ -21,7 +21,7 @@ flowchart LR
         DS --> FT[Fine-tuning LoRA<br/>Qwen2.5-1.5B-Instruct]
         FT --> EX[Merge + GGUF q8_0<br/>+ Modelfile]
     end
-    EX -->|resultado_treino_v4.zip| OL[(Ollama local<br/>modelo medassist)]
+    EX -->|resultado_treino.zip| OL[(Ollama local<br/>modelo medassist)]
     subgraph App["Aplicação local"]
         UI[Interface Streamlit / CLI] --> LG[LangGraph<br/>fluxo automatizado]
         UI --> CH[Cadeia LangChain<br/>MedicalAssistant.ask]
@@ -100,7 +100,7 @@ Resultado (reprodutível, `python -m medassist.cli build-data`):
 | Hiperparâmetros | 4 épocas, lr 2e-4 (decaimento linear), batch 1 × acumulação 16 (efetivo 16), máx. 1.280 tokens, fp16 |
 | Seleção | Avaliação a cada época; **melhor checkpoint pela perda de validação** |
 | Hardware | Google Colab, GPU NVIDIA T4 (~25 min de treino) |
-| Código | `src/medassist/finetune/train.py` · notebook `colab_treino_fase3_v4.ipynb` |
+| Código | `src/medassist/finetune/train.py` (CLI) e `notebooks/colab_finetuning.ipynb` (Colab, mesmo código e hiperparâmetros) |
 
 ### 3.2 Curva de treino
 
@@ -360,12 +360,12 @@ na próxima rodada (perguntas cuja resposta depende de combinar o dado do pacien
 ## 8. Reprodução
 
 ```bash
-# Treino (Colab, GPU T4): abrir colab_treino_fase3_v4.ipynb → Executar tudo → resultado_treino_v4.zip
+# Treino (Colab, GPU T4): notebooks/colab_finetuning.ipynb → enviar train.jsonl e val.jsonl → Executar tudo → resultado_treino.zip
 # Local:
 cd tech_challenge_fase3
 python -m venv .venv && source .venv/bin/activate && pip install -r requirements-app.txt
 cp .env.example .env                                   # LANGSMITH_API_KEY (opcional)
-./scripts/importar_modelo_colab.sh resultado_treino_v4.zip
+./scripts/importar_modelo_colab.sh resultado_treino.zip
 python -m pytest -q tests                              # testes
 python -m medassist.evaluation.evaluate --ctx --backend ollama --tag ctx_v4_ollama_lora
 python -m medassist.evaluation.evaluate --ctx --backend ollama --no-adapter --tag ctx_v4_ollama_base

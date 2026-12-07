@@ -49,16 +49,19 @@ docs/relatorio_tecnico.md
 
 ```
 Colab (GPU T4)                                   Máquina local
-colab_treino_fase3_v4.ipynb                      tech_challenge_fase3/
-  treino LoRA (Qwen2.5-1.5B)                       ./scripts/importar_modelo_colab.sh resultado_treino_v4.zip
-  avaliação (base × fine-tunado)        ──zip──►     → models/lora-adapter, models/ollama/*.gguf, results/
+notebooks/colab_finetuning.ipynb                 tech_challenge_fase3/
+  upload: train.jsonl + val.jsonl                  ./scripts/importar_modelo_colab.sh resultado_treino.zip
+  treino LoRA (Qwen2.5-1.5B)            ──zip──►     → models/lora-adapter, models/ollama/*.gguf, results/
   merge + GGUF q8_0 + Modelfile                      → ollama create medassist
+                                                   avaliação: python -m medassist.evaluation.evaluate --ctx --backend ollama
                                                    ./scripts/run_app.sh  (RAG + ChromaDB + LangSmith)
 ```
 
-1. **Colab**: abra [`notebooks/colab_treino_fase3_v4.ipynb`](notebooks/colab_treino_fase3_v4.ipynb) (gerado por `python scripts/build_colab_notebook.py --out notebooks/colab_treino_fase3_v4.ipynb`), ative a GPU T4 e *Executar tudo*.
-   O notebook embute este projeto, treina, avalia, exporta o modelo para GGUF e salva `resultado_treino_v4.zip`
-   no Google Drive (`MeuDrive/medassist/`) e/ou faz o download.
+1. **Colab**: abra [`notebooks/colab_finetuning.ipynb`](notebooks/colab_finetuning.ipynb), ative a GPU T4 e
+   *Executar tudo*. Quando pedido, envie `data/processed/train.jsonl` e `data/processed/val.jsonl`. O notebook treina o
+   LoRA, faz um teste rápido, exporta o modelo para o Ollama (GGUF + Modelfile), testa o GGUF no próprio Colab e salva
+   `resultado_treino.zip` no Google Drive (`MeuDrive/medassist/`) e/ou faz o download. Os parâmetros (modelo base,
+   épocas, quantização…) ficam na primeira célula.
 2. **Local** (uma vez):
    ```bash
    # Ollama: https://ollama.com/download (deixe o app aberto)
@@ -66,7 +69,7 @@ colab_treino_fase3_v4.ipynb                      tech_challenge_fase3/
    python -m venv .venv && source .venv/bin/activate
    pip install -r requirements-app.txt
    cp .env.example .env                  # cole a LANGSMITH_API_KEY (ou informe na barra lateral)
-   ./scripts/importar_modelo_colab.sh ~/Downloads/resultado_treino_v4.zip
+   ./scripts/importar_modelo_colab.sh ~/Downloads/resultado_treino.zip
    ```
    O script extrai o adapter, o GGUF e as métricas, roda `ollama create medassist` e baixa `qwen2.5:1.5b-instruct`
    (o mesmo modelo **sem** fine-tuning, usado na aba *Comparar RAG*).

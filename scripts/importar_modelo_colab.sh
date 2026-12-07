@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Importa o resultado do treino feito no Colab e registra o modelo no Ollama.
 #
-# Uso:  ./scripts/importar_modelo_colab.sh ~/Downloads/resultado_treino_v4.zip [~/Downloads/medassist-q8_0.gguf]
+# Uso:  ./scripts/importar_modelo_colab.sh ~/Downloads/resultado_treino.zip [~/Downloads/medassist-q8_0.gguf]
 #
 # - O zip traz models/lora-adapter, models/ollama/Modelfile e results/ (métricas).
 # - O GGUF (~1,6 GB) pode vir dentro do zip ou separado (ex.: baixado do Google Drive): passe o caminho
