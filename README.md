@@ -9,6 +9,28 @@ automatizados e seguros coordenados por LangGraph.
 > ⚠️ **Todos os dados são FICTÍCIOS/sintéticos e educacionais. O sistema é apoio à decisão: nunca prescreve.
 > Toda sugestão fica `aguardando_validacao` até um médico (CRM) aprová-la.**
 
+## Como rodar (passo a passo)
+
+Requisitos: **Python 3.11+**, **[Ollama](https://ollama.com/download)** instalado e aberto, `git`, `curl` e `unzip`.
+
+```bash
+git clone https://github.com/romulooliverr/Tech-Challenge-Fase3-GP36.git
+cd Tech-Challenge-Fase3-GP36
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-app.txt
+
+./scripts/baixar_modelo.sh      # baixa o modelo fine-tunado (~1,6 GB) do Release e registra "medassist" no Ollama
+./scripts/run_app.sh            # interface em http://localhost:8501
+```
+
+- O **modelo fine-tunado** (Qwen2.5-1.5B + LoRA, em GGUF) não cabe no git: fica no
+  [Release `modelo-v4`](https://github.com/romulooliverr/Tech-Challenge-Fase3-GP36/releases/tag/modelo-v4).
+  O script baixa, registra no Ollama e também baixa o modelo base `qwen2.5:1.5b-instruct` (usado na aba *Comparar RAG*).
+- **LangSmith é opcional**: para ver os traces, copie `.env.example` para `.env` e preencha `LANGSMITH_API_KEY`
+  (ou informe a chave na barra lateral da interface).
+- **Sem o modelo** (ou sem Ollama), a interface funciona no modo **Extrativo** (selecione na barra lateral).
+- Testes: `PYTHONPATH=src python -m pytest -q tests`. Manual da interface: [manual_interface.pdf](manual_interface.pdf).
+
 ## Arquitetura
 
 ```
